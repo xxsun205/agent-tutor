@@ -2,7 +2,55 @@
 
 用课堂版《第一章 初识智能体》回答初学者的概念问题。可以直接查原文，也可以让 DeepSeek 给出通俗解释、自拟例子和学习建议，最后按 PDF 页码展开原文核对。网页还支持关联追问和可续做的校园情境练习。
 
-[安装与启动](#安装与启动) · [五项测试](#五项测试) · [实测记录](docs/test-records.md) · [教材来源](docs/materials_manifest.json) · [人工核对](docs/manual-checklist.md)
+[界面预览](#界面预览) · [安装与启动](#安装与启动) · [五项测试](#五项测试) · [实测记录](docs/test-records.md) · [教材来源](docs/materials_manifest.json) · [人工核对](docs/manual-checklist.md)
+
+## 界面预览
+
+![教材问答首页，可切换智能讲解与只查教材，左侧可回看最近提问、切换学习档案或进入情境练习](docs/screenshots/home.png)
+
+下面是本地运行时的截图。点击标题展开查看，或按[无密钥试用](#无密钥试用)在自己的电脑上查教材、做练习。
+
+<details>
+<summary><strong>智能讲解</strong> · 行动和观察有什么区别？能用校园生活解释吗？</summary>
+
+小明提交空教室查询请求是行动，看到“3 楼 301 有空位”是观察。讲解先用自拟例子说明两者的区别，再给出学习建议。文末的教材依据可对照 [PDF 第 7、8 页的引文](docs/inspection/cli-checks/T01-answer.txt)。
+
+![讲解页用小明找自习室的例子区分行动和观察，并给出学习建议](docs/screenshots/explanation.png)
+
+</details>
+
+<details>
+<summary><strong>查教材与追问</strong> · 观察一定要等到行动之后才出现吗？</summary>
+
+先在“只查教材”模式下提问“智能体的观察是什么？”匹配片段按文字相似度排序，可打开 PDF 原页核对上下文。
+
+![只查教材模式展示匹配片段、PDF 页码和相关追问入口](docs/screenshots/textbook-search.png)
+
+点击“追问”，用“智能讲解”继续问“它一定要等到智能体做完动作后才出现吗？”助手结合上一问理解“它”指的是观察，并解释用户最初发出的指令也可以成为观察。
+
+![追问页保留上一问，结合手机地图的例子解释初始指令和行动后的反馈](docs/screenshots/follow-up.png)
+
+</details>
+
+<details>
+<summary><strong>情境练习与纠错</strong> · 空教室查询助手发出请求、收到结果，各属于什么？</summary>
+
+图中两项都选了“观察”。助手逐项说明第一项为什么需要订正、第二项为什么正确。学生可以领取提示，对照教材第 7 页修改后再提交。
+
+![空教室查询助手练习首次作答后的逐项反馈、提示入口和再次提交按钮](docs/screenshots/practice-feedback.png)
+
+</details>
+
+<details>
+<summary><strong>教材范围</strong> · 查不到充分依据时，助手怎样回答？</summary>
+
+这张截图记录了人工核对前的回答。对于黑洞霍金辐射温度的计算问题，补查全章文字后，助手提示“当前尚未找到充分依据”，并建议核对原 PDF 中的图表。
+
+![人工核对前，助手提示依据不足并建议对照原 PDF 确认范围](docs/screenshots/insufficient-evidence.png)
+
+后来，项目作者核对了完整教材，并保存了[范围核对记录](data/curated/scope_reviews.json)。现在使用同一版教材，独立提出完全相同的问题时，助手会显示“教材未覆盖”。
+
+</details>
 
 ## 安装与启动
 
