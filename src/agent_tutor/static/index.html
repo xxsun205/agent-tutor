@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>初识智能体 · 学习助手</title>
+  <link rel="icon" href="/static/logo.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+  <script src="/static/practice.js" defer></script>
+</head>
+<body>
+  <button id="shade" hidden aria-label="收起侧栏"></button>
+  <aside id="sidebar" aria-label="学习记录">
+    <div class="brand"><img src="/static/logo.svg" alt="" width="37" height="37">初识智能体
+      <button class="icon-button mobile" id="close-side" aria-label="收起侧栏"><svg><use href="/static/icons.svg#close"/></svg></button>
+    </div>
+    <button id="new"><svg><use href="/static/icons.svg#add"/></svg>新提问</button>
+    <button id="practice"><svg><use href="/static/icons.svg#school"/></svg>情境练习</button>
+    <div class="side-label"><span>最近提问</span>
+      <button class="icon-button" title="搜索历史问题" aria-label="搜索历史问题" id="find"><svg><use href="/static/icons.svg#search"/></svg></button>
+    </div>
+    <input type="search" id="filter" placeholder="搜索历史问题" aria-label="搜索历史问题" hidden>
+    <nav id="history" aria-label="最近提问"></nav>
+    <div class="profiles">
+      <label for="profile">学习档案</label>
+      <div><select id="profile" aria-label="学习档案"><option value="default">默认学习者</option></select>
+        <button class="icon-button" id="add-profile" title="新建学习档案" aria-label="新建学习档案"><svg><use href="/static/icons.svg#add"/></svg></button>
+      </div>
+    </div>
+    <div class="resource">
+      <div class="side-label">我的教材</div>
+      <a id="book" href="/chapter.pdf" target="_blank" rel="noopener" title="打开课堂版 PDF">
+        <span class="cover"><svg><use href="/static/icons.svg#book"/></svg></span>
+        <span><strong>第一章 初识智能体</strong><small id="book-info">课堂版 PDF · 19 页</small></span>
+      </a>
+    </div>
+  </aside>
+  <main>
+    <header>
+      <button id="toggle" class="icon-button" aria-label="展开或收起侧栏" title="展开或收起侧栏" aria-controls="sidebar"><svg><use href="/static/icons.svg#panel"/></svg></button>
+      <span class="section">教材问答</span>
+      <span id="status" role="status">正在检查教材</span>
+      <button id="help" class="icon-button" aria-label="使用帮助" title="使用帮助"><svg><use href="/static/icons.svg#help"/></svg></button>
+    </header>
+    <div id="scroll">
+      <div id="welcome" class="column">
+        <img class="mascot" src="/static/tutor.svg" width="280" height="139" alt="">
+        <h1>今天想了解什么？</h1>
+        <p>从《初识智能体》出发，用生活中的例子读懂新概念。</p>
+      </div>
+      <div id="result" class="column" hidden tabindex="-1" aria-label="回答"></div>
+      <div id="composer" class="column">
+        <p id="notice" role="status" hidden></p>
+        <form id="form">
+          <div id="context" hidden><span id="context-text"></span><button type="button" id="detach">取消关联</button></div>
+          <textarea id="question" rows="2" maxlength="4000" aria-label="输入问题" placeholder="输入你想问的问题……"></textarea>
+          <div class="tools">
+            <div class="modes" role="group" aria-label="提问方式">
+              <button type="button" id="explain" aria-pressed="true" title="根据教材生成通俗解释和生活例子"><svg><use href="/static/icons.svg#spark"/></svg>智能讲解</button>
+              <button type="button" id="lookup" aria-pressed="false" title="只在本机查找原文，不调用模型"><svg><use href="/static/icons.svg#search"/></svg>只查教材</button>
+            </div>
+            <span id="shortcut">Enter 发送</span>
+            <button id="send" type="submit" aria-label="发送问题" title="发送问题"><svg><use href="/static/icons.svg#send"/></svg></button>
+          </div>
+        </form>
+        <div id="feedback" role="alert" hidden></div>
+      </div>
+      <section id="suggestions" class="column" aria-label="示例问题">
+        <div class="suggest-head"><span>试试这样问</span>
+          <button id="shuffle"><svg><use href="/static/icons.svg#shuffle"/></svg>换一组</button>
+        </div>
+        <div id="cards"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-head"><h2 id="guide-title">使用帮助</h2><button class="icon-button" id="close-help" aria-label="关闭帮助"><svg><use href="/static/icons.svg#close"/></svg></button></div>
+    <h3>怎样提问？</h3>
+    <p>按 Enter 发送，Shift + Enter 换行。想接着某个问题聊，点该条记录的“追问”，最多带上这条分支的最近两轮。点“取消关联”或“新提问”可独立发问。</p>
+    <h3>两种模式有什么区别？</h3>
+    <p>智能讲解会把本次问题和相关教材文字发给 DeepSeek，使用你的 API 额度。只查教材在本机查找原文，不消耗额度。</p>
+    <h3>怎样核对回答？</h3>
+    <p>回答末尾可展开原文引句，点击页码打开 PDF。图片和表格中的文字可能漏读，涉及图表时请核对原件。</p>
+    <h3>问题存在哪里？</h3>
+    <p>讲解和查教材都保存在这台电脑上，回看不调用模型。侧栏可以切换学习档案。同机使用者可切换任意档案，请勿填写隐私信息。</p>
+    <h3>怎样练习？</h3>
+    <p>打开侧栏的“情境练习”，作答前后都可以看提示。提交后本机逐项纠错，再打开可查看此前的作答和反馈。选择 AI 讲解才会发送本次练习信息给 DeepSeek。</p>
+  </dialog>
+  <dialog id="profile-dialog" aria-labelledby="profile-title">
+    <form id="profile-form">
+      <h2 id="profile-title">新建学习档案</h2>
+      <p>用昵称分开历史和练习。无需密码，共用电脑的人也能切换档案。</p>
+      <input id="nickname" aria-label="档案昵称" required maxlength="20" autocomplete="off" placeholder="输入昵称，最多 20 个字符">
+      <p id="profile-error" role="alert"></p>
+      <div class="actions"><button type="button" id="cancel-profile">取消</button><button class="primary">创建并使用</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

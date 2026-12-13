@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
+# Course originals must match the SHA-256 values in materials_manifest.json.
+/docs/official/README.md -text

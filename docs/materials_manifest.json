@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/jjyaoao/hands-on-llm-apps",
+  "commit": "713867e71699494b924f1bede1a8b9f2049f9598",
+  "retrieved_date": "2026-12-10",
+  "files": [
+    {
+      "original_name": "README.md",
+      "local_path": "docs/official/README.md",
+      "url": "https://raw.githubusercontent.com/jjyaoao/hands-on-llm-apps/713867e71699494b924f1bede1a8b9f2049f9598/final-project/README.md",
+      "sha256": "04f06b9c7db5072619ed2c08793ec9076c3d2179e7a16033136e95a3c98cb74a",
+      "bytes": 1457
+    },
+    {
+      "original_name": "作业说明.pdf",
+      "local_path": "docs/official/作业说明.pdf",
+      "url": "https://raw.githubusercontent.com/jjyaoao/hands-on-llm-apps/713867e71699494b924f1bede1a8b9f2049f9598/final-project/%E4%BD%9C%E4%B8%9A%E8%AF%B4%E6%98%8E.pdf",
+      "sha256": "4692e0068ad64a918a528e0df8c22ede6b941e82d145b61c2355283e75bac743",
+      "bytes": 335633
+    },
+    {
+      "original_name": "第一章 初识智能体.pdf",
+      "local_path": "data/source/chapter1.pdf",
+      "url": "https://raw.githubusercontent.com/jjyaoao/hands-on-llm-apps/713867e71699494b924f1bede1a8b9f2049f9598/final-project/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93.pdf",
+      "sha256": "999749970469b17eb96916b31af7dd4cf3244a580f6ef9c9b3d366fd859caaa0",
+      "bytes": 2852025
+    },
+    {
+      "original_name": "期末综合项目报告模板.docx",
+      "local_path": "docs/official/期末综合项目报告模板.docx",
+      "url": "https://raw.githubusercontent.com/jjyaoao/hands-on-llm-apps/713867e71699494b924f1bede1a8b9f2049f9598/final-project/%E6%9C%9F%E6%9C%AB%E7%BB%BC%E5%90%88%E9%A1%B9%E7%9B%AE%E6%8A%A5%E5%91%8A%E6%A8%A1%E6%9D%BF.docx",
+      "sha256": "c5e19af58e9f190c995a832a1cadffe0c6c23facc97f507da3e23429dd275c6e",
+      "bytes": 39998
+    }
+  ]
+}

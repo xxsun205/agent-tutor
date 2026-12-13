@@ -1,0 +1,119 @@
+[
+  {
+    "question": "智能体的观察是什么？",
+    "started_at_utc": "2026-12-12T16:49:48.898928+00:00",
+    "status": "searched",
+    "simulation": false,
+    "parent_id": null,
+    "source_sha256": "999749970469b17eb96916b31af7dd4cf3244a580f6ef9c9b3d366fd859caaa0",
+    "rendered_answer": null,
+    "record": "4e19227396f24e9bbbf24eedfb422a3f.json",
+    "retrieved_pages": [
+      1,
+      7,
+      7,
+      18
+    ],
+    "calls": []
+  },
+  {
+    "question": "它一定要等到智能体做完动作后才出现吗？",
+    "started_at_utc": "2026-12-12T16:49:56.415562+00:00",
+    "status": "answered",
+    "simulation": false,
+    "parent_id": "4e19227396f24e9bbbf24eedfb422a3f",
+    "source_sha256": "999749970469b17eb96916b31af7dd4cf3244a580f6ef9c9b3d366fd859caaa0",
+    "rendered_answer": "通俗解释\n不一定。观察既可以是用户的初始指令，也可以是动作执行后环境返回的反馈；第一轮循环只有初始输入，之后才出现动作反馈。\n\n自拟例子（主体：用手机地图查路线的学生小李）\n小李打开地图App，输入“从家到图书馆”。App先弹出路线方案，他又点了“开始导航”，随后App播报“前方路口左转”。\n- 小李在输入框里输入起点和终点，App接收这条指令 → 观察来自初始指令。这条指令是小李发给App的第一条信息，App在还没做任何操作前就接收到了它\n- App规划出路線并显示出来 → 行动（规划与调用）。这是App主动做出的操作，它把结果呈现在屏幕上\n- 小李点“开始导航”后，App收到位置更新并播报“前方路口左转” → 观察来自行动后的反馈。这条播报是App执行导航操作后，从环境拿到新信息再呈现给小李的\n\n学习建议\n画一个“感知—思考—行动—观察”的循环箭头图，在第一条箭头上标“用户初始指令”，在末条箭头上标“环境反馈”，比较两个位置的信息来源。\n\n教材依据　《第一章 初识智能体》\n- PDF 第 7 页　观察有两个来源：初始输入和行动后的反馈\n- PDF 第 8 页　行动后环境返回结果，经处理成为观察",
+    "record": "4c14ba8335fd470b9040362a0efb5a55.json",
+    "retrieved_pages": [
+      1,
+      7,
+      7,
+      17
+    ],
+    "calls": [
+      {
+        "returned_model": "deepseek-flash",
+        "http_status": 200,
+        "usage": {
+          "prompt_tokens": 6623,
+          "completion_tokens": 451,
+          "total_tokens": 7074,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 6623
+        }
+      }
+    ],
+    "prior_turn_count": 1,
+    "citations": [
+      {
+        "source_id": "S07",
+        "quote": "这些信息，即观察 (Observation)，既可以是用户的初始指令，也可以是上一步行动所导致的环境状态变化反馈。",
+        "explanation": "观察有两个来源：初始输入和行动后的反馈"
+      },
+      {
+        "source_id": "S08",
+        "quote": "行动执行后，环境会返回一个结果。",
+        "explanation": "行动后环境返回结果，经处理成为观察"
+      }
+    ]
+  },
+  {
+    "question": "能把刚才的例子换成校园里的空教室查询助手吗？",
+    "started_at_utc": "2026-12-12T16:50:27.676237+00:00",
+    "status": "answered",
+    "simulation": false,
+    "parent_id": "4c14ba8335fd470b9040362a0efb5a55",
+    "source_sha256": "999749970469b17eb96916b31af7dd4cf3244a580f6ef9c9b3d366fd859caaa0",
+    "rendered_answer": "通俗解释\n可以。校园空教室查询助手的“教室数据”接口就是它的传感器，智能体先收到你的查询要求，思考后调用查询工具，再根据返回结果告诉你空教室。\n\n自拟例子（主体：校园空教室查询助手）\n学生小张在图书馆自习，想找一间今晚7点后没课的教室。他打开查询助手，输入“今晚7点以后，二教有没有空教室”。助手先规划出两步：查二教教室占用表、筛出7点后无课的教室；随后调用教室查询接口，接口返回“二教305，19:00-20:30空闲”。助手把这条结果整理成一句话显示在对话框里。\n- 小张在输入框里输入查询要求，助手接收这条文字指令 → 感知（观察来自初始指令）。助手通过用户输入接口拿到信息，这是它还没有做出任何操作前就收到的内容\n- 助手把任务拆成“查占用表”和“筛出无课教室”两步，决定调用教室查询接口 → 思考与工具选择。它先形成行动计划，再从可用工具里挑出查询接口，而不是被动等外部刺激\n- 解析器接住助手的调用指令，实际执行教室查询接口 → 行动。助手主动发出操作，指令被转成对外部接口的函数调用，从而改变自身能拿到的信息状态\n- 接口返回“二教305，19:00-20:30空闲”，助手收到这条结果 → 感知（观察来自行动后的反馈）。这是助手执行查询动作后从环境拿到的反馈，成为下一轮判断的输入\n\n学习建议\n试着按PEAS为这个空教室助手写一份四栏描述：性能度量、环境、执行器、传感器，并标出哪些输入属于初始指令、哪些属于查询后的反馈。\n\n教材依据　《第一章 初识智能体》PDF 第 2、7、8 页",
+    "record": "9782b21599bc4ccbb0e47a1cb787c0b2.json",
+    "retrieved_pages": [
+      1,
+      7,
+      7,
+      17
+    ],
+    "calls": [
+      {
+        "returned_model": "deepseek-flash",
+        "http_status": 200,
+        "usage": {
+          "prompt_tokens": 6963,
+          "completion_tokens": 713,
+          "total_tokens": 7676,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 5939
+        }
+      }
+    ],
+    "prior_turn_count": 2,
+    "citations": [
+      {
+        "source_id": "S07",
+        "quote": "这些信息，即观察 (Observation)，既可以是用户的初始指令，也可以是上一步行动所导致的环境状态变化反馈。",
+        "explanation": "观察有两个来源：初始指令与行动后的反馈"
+      },
+      {
+        "source_id": "S07",
+        "quote": "智能体通过其传感器（例如，API 的监听端口、用户输入接口）接收来自环境的输入信息。",
+        "explanation": "感知通过接口接收环境输入"
+      },
+      {
+        "source_id": "S08",
+        "quote": "一个外部的解析器 (Parser) 会捕捉到这个指令，并调用相应的get_weather 函数。",
+        "explanation": "行动由解析器转为具体工具调用"
+      },
+      {
+        "source_id": "S02",
+        "quote": "它的行为不再是被动地对环境做出反应，而是主动地、有预见性地选择能够导向某个特定未来状态 的行动。",
+        "explanation": "基于目标的智能体会主动规划行动"
+      }
+    ]
+  }
+]

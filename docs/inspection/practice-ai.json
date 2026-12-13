@@ -1,0 +1,87 @@
+{
+  "source_sha256": "999749970469b17eb96916b31af7dd4cf3244a580f6ef9c9b3d366fd859caaa0",
+  "question": "请帮我分析空教室查询助手的第 1 次作答，怎样区分行动和观察？",
+  "status": "answered",
+  "elapsed_seconds": 8.682,
+  "simulation": false,
+  "rendered_answer": "通俗解释\n两次都选反了：第一件是行动，第二件是观察。判断时要始终站在助手一侧：它主动发出查询请求，就是在行动；它收到系统返回的“301 教室空闲”，就是在观察。\n\n自拟例子（主体：快递查询助手）\n你让快递查询助手看看包裹到哪了。它先向快递公司的查询接口发出运单号，随后接口回传“已到达本市分拣中心”。\n- 助手主动向快递公司接口发出运单号，请求查询 → 行动。这是助手自己做出的操作，主动对外施加影响，所以是行动。\n- 助手收到接口回传的“已到达本市分拣中心”这句话 → 观察。这是助手从外部收到的信息，信息不是它发出的，所以是观察。\n\n学习建议\n把这两件事分别改写成“助手发出的操作”和“助手收到的信息”各一句，再交换主语，检查判断是否跟着主语变化。\n\n教材依据　《第一章 初识智能体》\n- PDF 第 7 页　行动是主体通过执行器主动调用工具、对环境施加影响。\n- PDF 第 8 页　行动之后返回结果由主体接收，成为观察。",
+  "说明": "本机临时项目。学生作答为模拟输入，讲解来自真实 DeepSeek。simulation 仅指模型响应是否模拟。",
+  "作答": {
+    "attempt": 1,
+    "question": "同学想找一间空教室。以空教室查询助手为主体，判断下面两件事分别属于行动还是观察。",
+    "items": [
+      "助手向教务系统发出空教室查询请求。",
+      "助手收到教务系统返回的“301 教室空闲”。"
+    ],
+    "source_sha256": "999749970469b17eb96916b31af7dd4cf3244a580f6ef9c9b3d366fd859caaa0",
+    "answer": {
+      "choices": [
+        "观察",
+        "行动"
+      ],
+      "feedback": [
+        {
+          "correct": false,
+          "answer": "行动",
+          "reason": "助手主动调用教务系统，发出了操作。即使没有改变教室的占用情况，调用本身也是行动。"
+        },
+        {
+          "correct": false,
+          "answer": "观察",
+          "reason": "助手接收了环境传来的信息。教务系统发送结果是对方的操作，这里判断的是助手收到结果。"
+        }
+      ],
+      "time": "2026-12-12T16:47:47.461170+00:00",
+      "hints_used": 1
+    }
+  },
+  "requests": [
+    {
+      "stage": "retrieved_pages",
+      "returned_model": "deepseek-flash",
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 7427,
+        "completion_tokens": 431,
+        "total_tokens": 7858,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 7427
+      }
+    },
+    {
+      "stage": "retrieved_pages",
+      "returned_model": "deepseek-flash",
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 7464,
+        "completion_tokens": 499,
+        "total_tokens": 7963,
+        "prompt_tokens_details": {
+          "cached_tokens": 7296
+        },
+        "prompt_cache_hit_tokens": 7296,
+        "prompt_cache_miss_tokens": 168
+      }
+    }
+  ],
+  "citations": [
+    {
+      "source_id": "S07",
+      "quote": "3. 行动 (Action)：决策完成后，智能体通过其执行器（Actuators）执行具体的行动。这通常表现为调用一个选定的工具（如代码解释器、搜索引擎 API），从而对环境施加影响，意图改变环境的状态。",
+      "explanation": "行动是主体通过执行器主动调用工具、对环境施加影响。"
+    },
+    {
+      "source_id": "S07",
+      "quote": "1. 感知 (Perception)：这是循环的起点。智能体通过其传感器（例如，API 的监听端口、用户输入接口）接收来自环境的输入信息。这些信息，即观察 (Observation)，既可以是用户的初始指令，也可以是上一步行动所导致的环境状态变化反馈。",
+      "explanation": "观察是主体接收到的输入信息或反馈。"
+    },
+    {
+      "source_id": "S08",
+      "quote": "行动执行后，环境会返回一个结果。",
+      "explanation": "行动之后返回结果由主体接收，成为观察。"
+    }
+  ]
+}

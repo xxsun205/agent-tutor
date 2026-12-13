@@ -1,0 +1,202 @@
+{
+  "tests": 38,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "timestamp": "2026-12-13T16:35:34.000951+08:00",
+  "junit_seconds": 30.72,
+  "real_model_called": false,
+  "notes": "Windows，Python 3.12.4，独立副本使用全新虚拟环境，模型接口使用模拟返回。汇总保留实际用例名称与耗时，移除主机信息。",
+  "cases": [
+    {
+      "module": "tests.test_cli",
+      "name": "test_installed_package_from_another_directory",
+      "seconds": 3.216
+    },
+    {
+      "module": "tests.test_cli",
+      "name": "test_missing_pdf_precedes_missing_key",
+      "seconds": 2.593
+    },
+    {
+      "module": "tests.test_corpus_retrieval",
+      "name": "test_official_pdf_pages_and_action_observation",
+      "seconds": 0.921
+    },
+    {
+      "module": "tests.test_corpus_retrieval",
+      "name": "test_missing_pdf_never_uses_old_index",
+      "seconds": 0.899
+    },
+    {
+      "module": "tests.test_corpus_retrieval",
+      "name": "test_corrupt_pdf",
+      "seconds": 0.011
+    },
+    {
+      "module": "tests.test_corpus_retrieval",
+      "name": "test_version_change_rebuilds_and_blocks_then_restore",
+      "seconds": 2.507
+    },
+    {
+      "module": "tests.test_corpus_retrieval",
+      "name": "test_windows_record_replace[1]",
+      "seconds": 0.048
+    },
+    {
+      "module": "tests.test_corpus_retrieval",
+      "name": "test_windows_record_replace[4]",
+      "seconds": 0.149
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_simulated_answer_audit_and_real_page_mapping",
+      "seconds": 0.029
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_format_or_citation_only_one_repair[invalid-json]",
+      "seconds": 0.037
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_format_or_citation_only_one_repair[bad1]",
+      "seconds": 0.037
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_format_or_citation_only_one_repair[bad2]",
+      "seconds": 0.034
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_format_or_citation_only_one_repair[bad3]",
+      "seconds": 0.04
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_repair_succeeds",
+      "seconds": 0.032
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_configuration_http_errors_not_retried[400]",
+      "seconds": 0.023
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_configuration_http_errors_not_retried[401]",
+      "seconds": 0.024
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_configuration_http_errors_not_retried[402]",
+      "seconds": 0.025
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_configuration_http_errors_not_retried[403]",
+      "seconds": 0.023
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_configuration_http_errors_not_retried[404]",
+      "seconds": 0.022
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_configuration_http_errors_not_retried[422]",
+      "seconds": 0.023
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_transient_failures_bounded[429]",
+      "seconds": 0.03
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_transient_failures_bounded[500]",
+      "seconds": 0.03
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_transient_failures_bounded[503]",
+      "seconds": 0.03
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_network_failure_bounded",
+      "seconds": 0.029
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_transient_failure_then_success",
+      "seconds": 0.029
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_full_chapter_check_does_not_claim_uncovered",
+      "seconds": 0.032
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_confirmed_uncovered_requires_version_match",
+      "seconds": 0.052
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_missing_key_still_keeps_local_retrieval",
+      "seconds": 0.017
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_wrong_quote_rejected",
+      "seconds": 0.001
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_secret_redacted_even_if_echoed_in_response",
+      "seconds": 0.024
+    },
+    {
+      "module": "tests.test_model_service",
+      "name": "test_followup_uses_selected_context_and_fresh_sources",
+      "seconds": 0.027
+    },
+    {
+      "module": "tests.test_study",
+      "name": "test_profile_search_and_followup_boundary",
+      "seconds": 1.784
+    },
+    {
+      "module": "tests.test_study",
+      "name": "test_practice_two_windows_and_missing_pdf",
+      "seconds": 5.549
+    },
+    {
+      "module": "tests.test_study",
+      "name": "test_restart_in_two_python_processes",
+      "seconds": 8.308
+    },
+    {
+      "module": "tests.test_web",
+      "name": "test_web_search_offline_and_missing_key",
+      "seconds": 1.789
+    },
+    {
+      "module": "tests.test_web",
+      "name": "test_web_history_projection_and_missing_pdf",
+      "seconds": 0.056
+    },
+    {
+      "module": "tests.test_web",
+      "name": "test_web_version_and_private_files",
+      "seconds": 0.046
+    },
+    {
+      "module": "tests.test_web",
+      "name": "test_web_repeat_launch",
+      "seconds": 0.033
+    }
+  ]
+}

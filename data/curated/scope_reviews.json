@@ -1,0 +1,13 @@
+{
+  "description": "只有用户核对完整原 PDF 后才添加确认；不由模型自动生成。字段规范见 docs/manual-checklist.md。",
+  "reviews": [
+    {
+      "question": "如何用广义相对论计算黑洞霍金辐射温度",
+      "source_sha256": "999749970469b17eb96916b31af7dd4cf3244a580f6ef9c9b3d366fd859caaa0",
+      "status": "user_confirmed_not_covered",
+      "reviewed_by": "项目作者",
+      "reviewed_on": "2026-12-13",
+      "review_note": "T02 的人工核对已由项目作者确认。19 页课堂版《初识智能体》介绍智能体概念、交互和应用，未给出霍金辐射温度的计算方法。此结论限于本版教材和本题。"
+    }
+  ]
+}

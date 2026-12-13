@@ -1,0 +1,130 @@
+{
+  "run_at_utc": "2026-12-13T08:35:58.008076+00:00",
+  "real_model_called": false,
+  "checks": [
+    {
+      "name": "index",
+      "args": [
+        "index"
+      ],
+      "expected_exit": 0,
+      "expected_text": "已提取 19 页",
+      "actual_exit": 0,
+      "output_excerpt": [
+        "已提取 19 页并重建检索片段。"
+      ],
+      "passed": true
+    },
+    {
+      "name": "view-p07",
+      "args": [
+        "view",
+        "7"
+      ],
+      "expected_exit": 0,
+      "expected_text": "3. 行动 (Action)",
+      "actual_exit": 0,
+      "output_excerpt": [
+        "3. 行动 (Action)：决策完成后，智能体通过其执行器（Actuators）执行具体的行动。这通常表现为调用一个选"
+      ],
+      "passed": true
+    },
+    {
+      "name": "retrieval-action",
+      "args": [
+        "search",
+        "行动和观察有什么区别"
+      ],
+      "expected_exit": 0,
+      "expected_text": "候选 1 | PDF 第 7 页",
+      "actual_exit": 0,
+      "output_excerpt": [
+        "候选 1 | PDF 第 7 页 | 相似度 0.0369",
+        "候选 2 | PDF 第 3 页 | 相似度 0.0324",
+        "候选 3 | PDF 第 7 页 | 相似度 0.0274",
+        "候选 4 | PDF 第 1 页 | 相似度 0.0209"
+      ],
+      "passed": true
+    },
+    {
+      "name": "retrieval-agent",
+      "args": [
+        "search",
+        "什么是智能体"
+      ],
+      "expected_exit": 0,
+      "expected_text": "PDF 第 1 页",
+      "actual_exit": 0,
+      "output_excerpt": [
+        "候选 1 | PDF 第 1 页 | 相似度 0.1344",
+        "候选 2 | PDF 第 17 页 | 相似度 0.0855",
+        "候选 3 | PDF 第 8 页 | 相似度 0.0605",
+        "候选 4 | PDF 第 2 页 | 相似度 0.0415"
+      ],
+      "passed": true
+    },
+    {
+      "name": "retrieval-outside",
+      "args": [
+        "search",
+        "如何用广义相对论计算黑洞霍金辐射温度"
+      ],
+      "expected_exit": 0,
+      "expected_text": "检索相似度仅用于候选排序",
+      "actual_exit": 0,
+      "output_excerpt": [
+        "检索相似度仅用于候选排序，不是答案正确率。",
+        "候选 1 | PDF 第 4 页 | 相似度 0.0244",
+        "候选 2 | PDF 第 4 页 | 相似度 0.0218",
+        "候选 3 | PDF 第 17 页 | 相似度 0.0182",
+        "候选 4 | PDF 第 18 页 | 相似度 0.0178"
+      ],
+      "passed": true
+    },
+    {
+      "name": "missing-key",
+      "args": [
+        "ask",
+        "行动和观察有什么区别？能用校园生活解释吗？"
+      ],
+      "expected_exit": 2,
+      "expected_text": "[MISSING_KEY]",
+      "actual_exit": 2,
+      "output_excerpt": [
+        "[MISSING_KEY] 尚未配置密钥。请只在本地 .env 填写 DEEPSEEK_API_KEY；检索不需要密钥。"
+      ],
+      "passed": true
+    },
+    {
+      "name": "T02-reviewed",
+      "args": [
+        "ask",
+        "如何用广义相对论计算黑洞霍金辐射温度"
+      ],
+      "expected_exit": 0,
+      "expected_text": "教材未覆盖（已有人工核对记录）",
+      "actual_exit": 0,
+      "output_excerpt": [
+        "教材未覆盖（已有人工核对记录）",
+        "该问题已经人工对照本版完整 PDF 核对，超出本章覆盖范围。",
+        "下一步",
+        "请选择本章概念，或另找相应课程材料。"
+      ],
+      "passed": true
+    },
+    {
+      "name": "T03-missing",
+      "args": [
+        "ask",
+        "什么是智能体"
+      ],
+      "expected_exit": 2,
+      "expected_text": "[PDF_MISSING]",
+      "actual_exit": 2,
+      "output_excerpt": [
+        "[PDF_MISSING] 原 PDF 不存在，暂停新的教材讲解。请恢复 data/source/chapter1.pdf；已有运行记录保留。"
+      ],
+      "passed": true
+    }
+  ]
+}
